@@ -856,7 +856,7 @@ def ingest_twitter(query: str = Query(..., min_length=2), limit: int = 25,
     new = ingest_posts(db, posts)
     stats = _maybe_recompute(db, recompute)
     return {"source": "twitter", "fetched": len(posts), "ingested": new,
-            "note": "configure TWITTERAPI_IO_KEY for live data" if not posts else None,
+            "note": f"configure {settings.twitter_key_env} for live data" if not settings.twitter_api_key else None,
             **stats}
 
 
