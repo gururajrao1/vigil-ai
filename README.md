@@ -590,7 +590,9 @@ docker-compose up --build
 | Variable | Enables |
 |----------|---------|
 | `YOUTUBE_API_KEY` | YouTube videos + comments |
-| `TWITTERAPI_IO_KEY` | X / Twitter |
+| `TWITTERAPI_IO_KEY` | Legacy X source. [TwitterAPI.io](https://twitterapi.io/) shut down on 2026-12-19. |
+| `VIGIL_X_PROVIDER` | Optional. Set to `blipbird` to route manual and scheduled X queries to Blipbird. Only submit public search terms, never patient identifiers or clinical records. |
+| `BLIPBIRD_API_KEY` | Server-side key for that selection only. One page per query is billed by posts returned before local limits and deduplication. Remove both new settings and restart to revert. |
 | `GEMINI_API_KEY` | Cloud LLM if Ollama down |
 | `FIRECRAWL_API_KEY` | Richer forum scrape |
 | `TAVILY_API_KEY` / `EXA_API_KEY` | Pathfinder discovery (optional) |

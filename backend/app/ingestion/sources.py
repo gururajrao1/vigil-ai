@@ -67,7 +67,8 @@ SOURCES = [
     {"id": "twitter", "name": "X / Twitter", "type": "social",
      "scope": "Worldwide", "key_required": True,
      "status": "live" if settings.twitter_api_key else "optional",
-     "note": "Live — TWITTERAPI_IO_KEY set" if settings.twitter_api_key else "Needs TWITTERAPI_IO_KEY"},
+     "note": f"Configured via {settings.twitter_key_env}" if settings.twitter_api_key
+             else f"Needs {settings.twitter_key_env}"},
     {"id": "forum", "name": "Patient forums (agentic onboarding)", "type": "forum",
      "scope": "Worldwide", "key_required": False, "status": "live",
      "note": "Auto-onboard any forum URL"},
@@ -775,7 +776,7 @@ def crawl_reddit_pullpush(query: str, limit: int = 50) -> dict:
 
 
 def crawl_twitter(query: str, limit: int = 25) -> List[dict]:
-    """TwitterAPI.io advanced search — only if key configured; else empty."""
+    """X advanced search — only if key configured; else empty."""
     if not settings.twitter_api_key:
         return []
     posts: List[dict] = []
@@ -783,11 +784,14 @@ def crawl_twitter(query: str, limit: int = 25) -> List[dict]:
         import httpx
 
         resp = httpx.get(
-            "https://api.twitterapi.io/twitter/tweet/advanced_search",
+            "https://api.blipbird.com/twitter/tweet/advanced_search" if settings.use_blipbird
+            else "https://api.twitterapi.io/twitter/tweet/advanced_search",
+            follow_redirects=False,
             params={"query": query, "queryType": "Latest"},
             headers={"X-API-Key": settings.twitter_api_key},
             timeout=8.0,
         )
+        resp.raise_for_status()
         for t in resp.json().get("tweets", [])[:limit]:
             posts.append({
                 "external_id": t.get("id"),

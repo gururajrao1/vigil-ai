@@ -58,9 +58,9 @@ _SOURCE_ALIASES: List[Tuple[str, Tuple[str, ...]]] = [
 ]
 
 _UNSUPPORTED = {
-    "twitter": "X/Twitter needs TWITTERAPI_IO_KEY. Try Google News or Reddit instead.",
-    "x.com": "X/Twitter needs TWITTERAPI_IO_KEY. Try Google News or Reddit instead.",
-    "tweet": "X/Twitter needs TWITTERAPI_IO_KEY. Try Google News or Reddit instead.",
+    "twitter": "X/Twitter needs a configured search provider. Try Google News or Reddit instead.",
+    "x.com": "X/Twitter needs a configured search provider. Try Google News or Reddit instead.",
+    "tweet": "X/Twitter needs a configured search provider. Try Google News or Reddit instead.",
 }
 
 _HELP_RE = re.compile(

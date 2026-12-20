@@ -31,7 +31,9 @@ class Settings:
         self.database_url: str = _default_db
 
         # Optional live sources
-        self.twitter_api_key: str = os.getenv("TWITTERAPI_IO_KEY", "").strip()
+        self.use_blipbird = os.getenv("VIGIL_X_PROVIDER", "").strip() == "blipbird"
+        self.twitter_key_env = "BLIPBIRD_API_KEY" if self.use_blipbird else "TWITTERAPI_IO_KEY"
+        self.twitter_api_key: str = os.getenv(self.twitter_key_env, "").strip()
         self.firecrawl_api_key: str = os.getenv("FIRECRAWL_API_KEY", "").strip()
         self.youtube_api_key: str = os.getenv("YOUTUBE_API_KEY", "").strip()
 
